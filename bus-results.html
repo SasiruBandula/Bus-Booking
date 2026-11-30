@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SL BusGo | Available Buses</title>
+
+    <link rel="stylesheet" href="bus-result.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-bus"></i>
+            </div>
+
+            <span>SL BusGo</span>
+
+        </div>
+
+
+        <div class="sidebar-menu">
+
+            <p class="menu-title">MENU</p>
+
+            <a href="index.html" class="menu-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="index.html" class="menu-item active">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>Search Buses</span>
+            </a>
+
+            <a href="my-bookings.html" class="menu-item">
+                <i class="fa-solid fa-ticket"></i>
+                <span>My Bookings</span>
+            </a>
+
+            <a href="login.html" class="menu-item">
+                <i class="fa-solid fa-user"></i>
+                <span>My Account</span>
+            </a>
+
+        </div>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="help-card">
+
+                <div class="help-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+
+                <h4>Need Help?</h4>
+
+                <p>We're here to help with your journey.</p>
+
+                <a href="#">Contact Support</a>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="top-header">
+
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="header-title">
+                <h2>Available Buses</h2>
+                <p>Find the perfect bus for your journey</p>
+            </div>
+
+            <div class="header-actions">
+
+                <a href="login.html" class="login-link">
+                    <i class="fa-regular fa-user"></i>
+                    Login
+                </a>
+
+                <a href="register.html" class="register-link">
+                    Register
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- SEARCH SUMMARY -->
+        <section class="search-summary">
+
+            <div class="route-info">
+
+                <div class="location">
+
+                    <span class="location-label">FROM</span>
+
+                    <h2 id="fromLocation">Colombo</h2>
+
+                </div>
+
+                <div class="route-middle">
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                    <span id="routeDistance">Bus Journey</span>
+
+                </div>
+
+                <div class="location">
+
+                    <span class="location-label">TO</span>
+
+                    <h2 id="toLocation">Kandy</h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="journey-details">
+
+                <div class="journey-detail">
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                    <div>
+                        <span>Travel Date</span>
+                        <strong id="travelDate">-</strong>
+                    </div>
+
+                </div>
+
+                <div class="journey-detail">
+
+                    <i class="fa-solid fa-bus"></i>
+
+                    <div>
+                        <span>Available Buses</span>
+                        <strong id="busCount">Searching...</strong>
+                    </div>
+
+                </div>
+
+                <button class="modify-search" id="modifySearch">
+
+                    <i class="fa-solid fa-pen"></i>
+
+                    Modify Search
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="results-section">
+
+            <!-- FILTERS -->
+            <div class="filter-section">
+
+                <div class="filter-heading">
+
+                    <h3>
+                        <i class="fa-solid fa-filter"></i>
+                        Filters
+                    </h3>
+
+                    <button id="clearFilters">Clear All</button>
+
+                </div>
+
+
+                <!-- BUS TYPE -->
+                <div class="filter-group">
+
+                    <h4>Bus Type</h4>
+
+                    <label class="filter-option">
+                        <input type="checkbox" class="busTypeFilter" value="AC">
+                        <span>AC Bus</span>
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="checkbox" class="busTypeFilter" value="Non-AC">
+                        <span>Non-AC Bus</span>
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="checkbox" class="busTypeFilter" value="Luxury">
+                        <span>Luxury Bus</span>
+                    </label>
+
+                </div>
+
+
+                <!-- PRICE -->
+                <div class="filter-group">
+
+                    <h4>Maximum Price</h4>
+
+                    <select id="priceFilter">
+
+                        <option value="all">All Prices</option>
+
+                        <option value="1000">Under Rs. 1,000</option>
+
+                        <option value="2000">Under Rs. 2,000</option>
+
+                        <option value="3000">Under Rs. 3,000</option>
+
+                        <option value="5000">Under Rs. 5,000</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- SORT -->
+                <div class="filter-group">
+
+                    <h4>Sort By</h4>
+
+                    <select id="sortFilter">
+
+                        <option value="default">Recommended</option>
+
+                        <option value="low">Price: Low to High</option>
+
+                        <option value="high">Price: High to Low</option>
+
+                        <option value="departure">Departure Time</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- BUS LIST -->
+            <div class="bus-results">
+
+                <div class="results-heading">
+
+                    <h3>Bus Schedules</h3>
+
+                    <p id="resultsDescription">
+                        Available buses for your selected journey
+                    </p>
+
+                </div>
+
+
+                <div id="busList">
+
+                    <!-- Bus cards generated by JavaScript -->
+
+                </div>
+
+
+                <!-- EMPTY STATE -->
+                <div class="empty-state" id="emptyState">
+
+                    <div class="empty-icon">
+                        <i class="fa-solid fa-bus-simple"></i>
+                    </div>
+
+                    <h3>No Buses Found</h3>
+
+                    <p>
+                        Sorry, we couldn't find buses for this journey.
+                        Try changing your travel date or route.
+                    </p>
+
+                    <a href="index.html" class="search-again">
+                        Search Again
+                    </a>
+
+                </div>
+
+
+                <!-- LOADING -->
+                <div class="loading-state" id="loadingState">
+
+                    <i class="fa-solid fa-spinner"></i>
+
+                    <p>Finding available buses...</p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <p>© 2026 SL BusRoute. All rights reserved.</p>
+
+            <p>Travel safely. Travel smart.</p>
+
+        </footer>
+
+    </main>
+
+
+    <script src="bus-results.js"></script>
+
+</body>
+
+</html>

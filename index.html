@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SL BusRoute | Bus Booking</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-bus"></i>
+            </div>
+            <h2>SL<span>BusRoute</span></h2>
+        </div>
+
+        <div class="menu-title">MENU</div>
+
+        <nav class="side-menu">
+
+            <a href="index.html" class="menu-link active">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="bus-results.html" class="menu-link">
+                <i class="fa-solid fa-bus-simple"></i>
+                <span>Search Buses</span>
+            </a>
+
+            <a href="my-bookings.html" class="menu-link">
+                <i class="fa-solid fa-ticket"></i>
+                <span>My Bookings</span>
+            </a>
+
+            <a href="login.html" class="menu-link">
+                <i class="fa-solid fa-user"></i>
+                <span>My Account</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="help-card">
+                <div class="help-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+
+                <h4>Need Help?</h4>
+                <p>We are here to help with your journey.</p>
+
+                <a href="contact.html">Contact Us</a>
+            </div>
+
+            <div class="sidebar-footer">
+                <p>© 2026 SL BusRoute</p>
+                <p>Travel Made Easy</p>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Navbar -->
+        <header class="top-navbar">
+
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="welcome-text">
+                <h3>Welcome to SL BusRoute</h3>
+                <p>Find your next journey across Sri Lanka.</p>
+            </div>
+
+            <div class="nav-right">
+
+                <div class="country">
+                    <i class="fa-solid fa-location-dot"></i>
+                    Sri Lanka
+                </div>
+
+                <a href="login.html" class="login-btn">
+                    <i class="fa-regular fa-user"></i>
+                    Login
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+
+            <div class="hero-content">
+
+                <div class="hero-tag">
+                    <i class="fa-solid fa-star"></i>
+                    YOUR JOURNEY STARTS HERE
+                </div>
+
+                <h1>Explore Sri Lanka.<br>
+                    <span>Travel Your Way.</span>
+                </h1>
+
+                <p>
+                    Book your bus tickets easily and travel to your favourite
+                    destinations across beautiful Sri Lanka.
+                </p>
+
+                <div class="hero-info">
+                    <div>
+                        <i class="fa-solid fa-shield-halved"></i>
+                        Easy Booking
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-ticket"></i>
+                        Quick Reservations
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Search Section -->
+        <section class="search-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Where do you want to go?</h2>
+                    <p>Find and book your bus journey in a few clicks.</p>
+                </div>
+
+                <span class="search-label">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Bus Search
+                </span>
+            </div>
+
+
+            <form id="searchForm" class="search-form">
+
+                <div class="input-group">
+
+                    <label>
+                        <i class="fa-solid fa-location-dot"></i>
+                        FROM
+                    </label>
+
+                    <select id="fromLocation" required>
+                        <option value="">Select starting point</option>
+                    </select>
+
+                </div>
+
+
+                <div class="swap-icon" id="swapLocations">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>
+                        <i class="fa-solid fa-location-crosshairs"></i>
+                        TO
+                    </label>
+
+                    <select id="toLocation" required>
+                        <option value="">Select destination</option>
+                    </select>
+
+                </div>
+
+
+                <div class="input-group date-group">
+
+                    <label>
+                        <i class="fa-regular fa-calendar"></i>
+                        TRAVEL DATE
+                    </label>
+
+                    <input type="date" id="travelDate" required>
+
+                </div>
+
+
+                <button type="submit" class="search-button">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Search Buses
+                </button>
+
+            </form>
+
+            <p id="searchMessage" class="search-message"></p>
+
+        </section>
+
+
+        <!-- Popular Routes -->
+        <section class="popular-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Popular Routes</h2>
+                    <p>Explore some of the most travelled routes in Sri Lanka.</p>
+                </div>
+
+                <span class="route-count">
+                    <i class="fa-solid fa-route"></i>
+                    Popular Destinations
+                </span>
+
+            </div>
+
+
+            <div class="route-grid">
+
+                <div class="route-card" data-from="Colombo" data-to="Kandy">
+
+                    <div class="route-image">
+                        <img src="https://routemaster.lk/wp-content/uploads/2016/03/sri-lanka-bus-route-09-1.jpg"
+                            alt="Kandy">
+                        <span>Popular</span>
+                    </div>
+
+                    <div class="route-details">
+                        <h3>Colombo <i class="fa-solid fa-arrow-right"></i> Kandy</h3>
+                        <p><i class="fa-regular fa-clock"></i> Approx. 3 - 4 Hours</p>
+                        <button class="route-button">Explore Route</button>
+                    </div>
+
+                </div>
+
+
+                <div class="route-card" data-from="Colombo" data-to="Galle">
+
+                    <div class="route-image">
+                        <img src="https://images.unsplash.com/photo-1533104816931-20fa691ff6ca?w=600"
+                            alt="Galle">
+                    </div>
+
+                    <div class="route-details">
+                        <h3>Colombo <i class="fa-solid fa-arrow-right"></i> Galle</h3>
+                        <p><i class="fa-regular fa-clock"></i> Approx. 2 - 3 Hours</p>
+                        <button class="route-button">Explore Route</button>
+                    </div>
+
+                </div>
+
+
+                <div class="route-card" data-from="Colombo" data-to="Jaffna">
+
+                    <div class="route-image">
+                        <img src="https://images.unsplash.com/photo-1589307357647-7a3f7d8a2d6d?w=600"
+                            alt="Jaffna">
+                    </div>
+
+                    <div class="route-details">
+                        <h3>Colombo <i class="fa-solid fa-arrow-right"></i> Jaffna</h3>
+                        <p><i class="fa-regular fa-clock"></i> Approx. 7 - 8 Hours</p>
+                        <button class="route-button">Explore Route</button>
+                    </div>
+
+                </div>
+
+
+                <div class="route-card" data-from="Colombo" data-to="Matara">
+
+                    <div class="route-image">
+                        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600"
+                            alt="Matara">
+                    </div>
+
+                    <div class="route-details">
+                        <h3>Colombo <i class="fa-solid fa-arrow-right"></i> Matara</h3>
+                        <p><i class="fa-regular fa-clock"></i> Approx. 3 - 4 Hours</p>
+                        <button class="route-button">Explore Route</button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Why Choose Us -->
+        <section class="features-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Why Choose SL BusGo?</h2>
+                    <p>Making your travel experience simple and comfortable.</p>
+                </div>
+            </div>
+
+
+            <div class="features-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3>Easy Booking</h3>
+                    <p>Search and book your bus tickets without unnecessary steps.</p>
+                </div>
+
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-chair"></i>
+                    </div>
+                    <h3>Choose Your Seat</h3>
+                    <p>Select your preferred seats before confirming your booking.</p>
+                </div>
+
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-ticket-simple"></i>
+                    </div>
+                    <h3>Manage Tickets</h3>
+                    <p>View your bookings and keep your travel details organised.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="footer">
+
+            <div class="footer-logo">
+                <i class="fa-solid fa-bus"></i>
+                SL BusGo
+            </div>
+
+            <p>Discover Sri Lanka, one journey at a time.</p>
+
+            <div class="footer-bottom">
+                © 2026 SL BusGo. All Rights Reserved.
+            </div>
+
+        </footer>
+
+    </main>
+
+
+    <script src="app.js"></script>
+
+</body>
+</html>

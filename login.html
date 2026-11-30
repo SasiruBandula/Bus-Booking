@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SL BusRoute | Login</title>
+
+    <link rel="stylesheet" href="login.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <!-- Left Section -->
+        <div class="login-left">
+
+            <a href="index.html" class="back-home">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Home
+            </a>
+
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-bus"></i>
+                </div>
+                <span>SL BusRoute</span>
+            </div>
+
+            <div class="welcome-text">
+                <h1>Welcome<br>Back!</h1>
+
+                <p>
+                    Your next journey is just a few clicks away.
+                    Login to book your bus tickets easily and travel
+                    across Sri Lanka.
+                </p>
+
+                <div class="travel-info">
+                    <i class="fa-solid fa-route"></i>
+                    <span>Explore Sri Lanka, one journey at a time.</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right Section -->
+        <div class="login-right">
+
+            <div class="login-card">
+
+                <div class="login-heading">
+                    <h2>Login to your account</h2>
+                    <p>Enter your details to continue</p>
+                </div>
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+
+                        <label for="email">Email Address</label>
+
+                        <div class="input-box">
+                            <i class="fa-regular fa-envelope"></i>
+
+                            <input type="email"
+                                   id="email"
+                                   placeholder="Enter your email"
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="password">Password</label>
+
+                        <div class="input-box">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input type="password"
+                                   id="password"
+                                   placeholder="Enter your password"
+                                   required>
+
+                            <button type="button"
+                                    class="password-toggle"
+                                    id="togglePassword">
+
+                                <i class="fa-regular fa-eye"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="login-options">
+
+                        <label class="remember">
+                            <input type="checkbox">
+                            Remember me
+                        </label>
+
+                        <a href="#" class="forgot-password">
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+                    <button type="submit" class="login-btn" id="loginBtn">
+
+                        <span>Login</span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+                </form>
+
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+
+                <div class="register-text">
+                    Don't have an account?
+                    <a href="register.html">Create Account</a>
+                </div>
+
+                <div class="secure-text">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    Secure login for your travel account
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Success/Error Alert -->
+    <div class="alert-overlay" id="alertOverlay">
+
+        <div class="alert-box" id="alertBox">
+
+            <div class="alert-icon" id="alertIcon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h3 id="alertTitle">Login Successful!</h3>
+
+            <p id="alertMessage">
+                Welcome back! You have successfully logged in.
+            </p>
+
+            <button class="alert-btn" id="alertBtn">
+                Continue
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script src="login.js"></script>
+
+</body>
+</html>
