@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SL BusRoute | Seat Selection</title>
+
+    <link rel="stylesheet" href="seats.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-bus"></i>
+            </div>
+
+            <span>SL BusRoute</span>
+
+        </div>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-title">MENU</p>
+
+            <a href="index.html" class="menu-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="index.html" class="menu-item active">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>Search Buses</span>
+            </a>
+
+            <a href="my-bookings.html" class="menu-item">
+                <i class="fa-solid fa-ticket"></i>
+                <span>My Bookings</span>
+            </a>
+
+            <a href="login.html" class="menu-item">
+                <i class="fa-solid fa-user"></i>
+                <span>My Account</span>
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="help-card">
+
+                <div class="help-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+
+                <h4>Need Help?</h4>
+
+                <p>We're here to help with your journey.</p>
+
+                <a href="#">Contact Support</a>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="top-header">
+
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="header-title">
+
+                <h2>Select Your Seats</h2>
+
+                <p>Choose your preferred seats for your journey</p>
+
+            </div>
+
+            <div class="header-actions">
+
+                <a href="login.html" class="login-link">
+                    <i class="fa-regular fa-user"></i>
+                    Login
+                </a>
+
+                <a href="register.html" class="register-link">
+                    Register
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- PROGRESS -->
+        <section class="booking-progress">
+
+            <div class="progress-step completed">
+
+                <div class="step-number">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+
+                <span>Search Bus</span>
+
+            </div>
+
+            <div class="progress-line completed-line"></div>
+
+            <div class="progress-step active">
+
+                <div class="step-number">2</div>
+
+                <span>Select Seats</span>
+
+            </div>
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step">
+
+                <div class="step-number">3</div>
+
+                <span>Passenger Details</span>
+
+            </div>
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step">
+
+                <div class="step-number">4</div>
+
+                <span>Confirmation</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- JOURNEY DETAILS -->
+        <section class="journey-card">
+
+            <div class="journey-heading">
+
+                <div>
+                    <span class="section-label">YOUR JOURNEY</span>
+                    <h3>Bus Information</h3>
+                </div>
+
+                <span class="bus-status">
+                    <i class="fa-solid fa-circle-check"></i>
+                    Available
+                </span>
+
+            </div>
+
+
+            <div class="journey-content">
+
+                <div class="bus-image">
+
+                    <img id="busImage"
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTh7Ps91ZZDWJ_e2UHNkgwtdQewh__zRJZIUnUmlXEkTbnQha3XS8znJFn6&s=10"
+                        alt="Bus">
+
+                </div>
+
+
+                <div class="bus-details">
+
+                    <h3 id="busName">Passenger Bus</h3>
+
+                    <p id="vehicleNumber">
+                        Vehicle Number: Not Available
+                    </p>
+
+                    <div class="journey-route">
+
+                        <div>
+
+                            <span>FROM</span>
+
+                            <h4 id="fromLocation">Colombo</h4>
+
+                            <p id="departureTime">--:--</p>
+
+                        </div>
+
+                        <div class="route-arrow">
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span>TO</span>
+
+                            <h4 id="toLocation">Kandy</h4>
+
+                            <p id="arrivalTime">--:--</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="travel-date">
+
+                        <i class="fa-regular fa-calendar"></i>
+
+                        <span id="travelDate">Travel Date</span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="bus-fare">
+
+                    <span>Price Per Seat</span>
+
+                    <h2 id="ticketPrice">Rs. 0</h2>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEAT SELECTION -->
+        <section class="selection-section">
+
+            <!-- SEAT LAYOUT -->
+            <div class="seat-container">
+
+                <div class="seat-heading">
+
+                    <div>
+
+                        <h3>Select Your Seats</h3>
+
+                        <p>Choose available seats from the bus layout.</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LEGEND -->
+                <div class="seat-legend">
+
+                    <div class="legend-item">
+
+                        <span class="legend-box available"></span>
+
+                        <span>Available</span>
+
+                    </div>
+
+                    <div class="legend-item">
+
+                        <span class="legend-box selected"></span>
+
+                        <span>Selected</span>
+
+                    </div>
+
+                    <div class="legend-item">
+
+                        <span class="legend-box booked"></span>
+
+                        <span>Booked</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BUS -->
+                <div class="bus-layout">
+
+                    <div class="bus-front">
+
+                        <span>FRONT OF BUS</span>
+
+                        <div class="driver-area">
+
+                            <i class="fa-solid fa-steering-wheel"></i>
+
+                            <span>Driver</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="seat-grid" id="seatGrid">
+
+                        <!-- Seats generated using JavaScript -->
+
+                    </div>
+
+
+                    <div class="bus-back">
+
+                        <span>REAR OF BUS</span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="seat-note">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    Please select your preferred seats. Booked seats cannot be selected.
+
+                </div>
+
+            </div>
+
+
+            <!-- BOOKING SUMMARY -->
+            <div class="booking-summary">
+
+                <div class="summary-heading">
+
+                    <h3>Booking Summary</h3>
+
+                    <i class="fa-solid fa-receipt"></i>
+
+                </div>
+
+
+                <div class="summary-route">
+
+                    <span>Journey</span>
+
+                    <h4 id="summaryRoute">Colombo → Kandy</h4>
+
+                </div>
+
+
+                <div class="summary-date">
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                    <span id="summaryDate">Travel Date</span>
+
+                </div>
+
+
+                <div class="summary-divider"></div>
+
+
+                <div class="selected-heading">
+
+                    <h4>Selected Seats</h4>
+
+                    <span id="seatCount">0 Seats</span>
+
+                </div>
+
+
+                <div class="selected-seats" id="selectedSeats">
+
+                    <p class="no-seats">No seats selected yet</p>
+
+                </div>
+
+
+                <div class="summary-divider"></div>
+
+
+                <div class="price-row">
+
+                    <span>Price Per Seat</span>
+
+                    <strong id="summaryPrice">Rs. 0</strong>
+
+                </div>
+
+
+                <div class="price-row">
+
+                    <span>Number of Seats</span>
+
+                    <strong id="summaryQuantity">0</strong>
+
+                </div>
+
+
+                <div class="total-price">
+
+                    <span>Total Amount</span>
+
+                    <h2 id="totalPrice">Rs. 0</h2>
+
+                </div>
+
+
+                <button class="continue-btn" id="continueBtn" disabled>
+
+                    Continue
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+
+                <p class="summary-note">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    Secure booking with SL BusGo
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <p>© 2026 SL BusRoute. All rights reserved.</p>
+
+            <p>Travel safely. Travel smart.</p>
+
+        </footer>
+
+    </main>
+
+
+    <!-- ALERT -->
+    <div class="alert-overlay" id="alertOverlay">
+
+        <div class="alert-box">
+
+            <div class="alert-icon" id="alertIcon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h3 id="alertTitle">Select Your Seats</h3>
+
+            <p id="alertMessage">
+                Please select at least one seat.
+            </p>
+
+            <button class="alert-btn" id="alertBtn">
+                Okay
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script src="seats.js"></script>
+
+</body>
+
+</html>

@@ -1,6 +1,6 @@
 // API Configuration
 
-const API_BASE = "https://your-api-domain.com/api";
+const API_BASE = "";
 
 
 // HTML Elements

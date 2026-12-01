@@ -1,4 +1,4 @@
-const API_BASE = "https://your-api-domain.com/api";
+const API_BASE = "";
 
 const busList = document.getElementById("busList");
 
@@ -86,7 +86,7 @@ function getBusImage(bus) {
         return bus.image;
     }
 
-    return "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=600&q=80";
+    return "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsvf5czyCgmqh0AXDcO0I4mzf6Cs-qsKh383nVw1Sxow&s=10";
 
 }
 
@@ -322,18 +322,30 @@ function displayBuses(buses) {
 }
 
 
-// SELECT BUS
+// SELECT BUS AND OPEN SEAT SELECTION
 function selectBus(index) {
 
     const selectedBus = allBuses[index];
 
+    if (!selectedBus) {
+        alert("Bus information not found!");
+        return;
+    }
+
+    // Save selected bus
     sessionStorage.setItem(
         "selectedBus",
         JSON.stringify(selectedBus)
     );
 
-    window.location.href = "seats.html";
+    // Save journey information
+    sessionStorage.setItem(
+        "busSearchData",
+        JSON.stringify(searchData)
+    );
 
+    // Open seat selection page
+    window.location.href = "seats.html";
 }
 
 
