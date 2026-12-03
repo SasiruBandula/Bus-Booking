@@ -61,18 +61,7 @@ async function loadLocations() {
 
         });
 
-    } catch (error) {
-
-        console.error("Location API Error:", error);
-
-        searchMessage.textContent =
-            "Unable to load locations. Please check your API connection.";
-
-    }
-
-}
-
-
+    
 // Swap Locations
 
 document.getElementById("swapLocations").addEventListener("click", () => {

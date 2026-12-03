@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passenger Details | SL BusBusRoute</title>
+
+    <link rel="stylesheet" href="booking.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-bus"></i>
+            <span>SL Bus<span class="red">Route</span></span>
+        </div>
+
+        <nav>
+            <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="index.html"><i class="fa-solid fa-magnifying-glass"></i> Search Buses</a>
+            <a href="my-bookings.html"><i class="fa-solid fa-ticket"></i> My Bookings</a>
+            <a href="#"><i class="fa-solid fa-user"></i> My Account</a>
+        </nav>
+
+        <div class="help-card">
+            <i class="fa-solid fa-headset"></i>
+            <h3>Need Help?</h3>
+            <p>Our support team is here to help you.</p>
+            <a href="#">Contact Support</a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="top-header">
+            <div>
+                <h2>Passenger Details</h2>
+                <p>Complete your information to confirm your journey.</p>
+            </div>
+
+            <a href="login.html" class="login-btn">
+                <i class="fa-solid fa-user"></i> My Account
+            </a>
+        </header>
+
+        <!-- Booking Progress -->
+        <section class="progress-section">
+            <div class="progress-step completed">
+                <span><i class="fa-solid fa-check"></i></span>
+                <p>Search Bus</p>
+            </div>
+
+            <div class="progress-line completed-line"></div>
+
+            <div class="progress-step completed">
+                <span><i class="fa-solid fa-check"></i></span>
+                <p>Select Seats</p>
+            </div>
+
+            <div class="progress-line completed-line"></div>
+
+            <div class="progress-step active">
+                <span>3</span>
+                <p>Passenger Details</p>
+            </div>
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step">
+                <span>4</span>
+                <p>Confirmation</p>
+            </div>
+        </section>
+
+        <div class="booking-layout">
+
+            <!-- Passenger Form -->
+            <section class="passenger-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Passenger Information</h2>
+                        <p>Enter the details of each passenger.</p>
+                    </div>
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <div id="passengerForms"></div>
+
+                <div class="form-note">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Please make sure all passenger details are correct.
+                </div>
+
+                <button type="button" id="confirmBooking" class="confirm-btn">
+                    Confirm Booking
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </section>
+
+            <!-- Booking Summary -->
+            <aside class="summary-section">
+
+                <div class="summary-card">
+
+                    <h2><i class="fa-solid fa-ticket"></i> Booking Summary</h2>
+
+                    <div class="bus-details">
+                        <h3 id="busName">Bus Name</h3>
+                        <p id="vehicleNo">Vehicle Number</p>
+                    </div>
+
+                    <div class="route-details">
+                        <div>
+                            <span>FROM</span>
+                            <h3 id="fromLocation">---</h3>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                        <div>
+                            <span>TO</span>
+                            <h3 id="toLocation">---</h3>
+                        </div>
+                    </div>
+
+                    <div class="summary-info">
+                        <div>
+                            <span>Travel Date</span>
+                            <strong id="travelDate">---</strong>
+                        </div>
+
+                        <div>
+                            <span>Departure</span>
+                            <strong id="departureTime">---</strong>
+                        </div>
+
+                        <div>
+                            <span>Selected Seats</span>
+                            <strong id="selectedSeats">---</strong>
+                        </div>
+
+                        <div>
+                            <span>Passengers</span>
+                            <strong id="passengerCount">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="price-details">
+                        <div>
+                            <span>Price per Seat</span>
+                            <strong id="pricePerSeat">LKR 0</strong>
+                        </div>
+
+                        <div>
+                            <span>Number of Seats</span>
+                            <strong id="seatCount">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="total-price">
+                        <span>Total Amount</span>
+                        <h2 id="totalAmount">LKR 0.00</h2>
+                    </div>
+
+                </div>
+
+                <div class="secure-card">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <div>
+                        <h4>Secure Booking</h4>
+                        <p>Your booking information is handled securely.</p>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+
+        <footer>
+            © 2026 SL BusRoute. All Rights Reserved.
+        </footer>
+
+    </main>
+
+    <!-- Alert Modal -->
+    <div class="modal-overlay" id="alertModal">
+        <div class="modal-box">
+            <div class="success-icon" id="modalIcon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h2 id="modalTitle">Booking Successful!</h2>
+            <p id="modalMessage">Your booking has been submitted successfully.</p>
+
+            <button id="modalButton">Continue</button>
+        </div>
+    </div>
+
+    <script src="booking.js"></script>
+</body>
+</html>

@@ -1,0 +1,558 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f7f8fa;
+    color: #202124;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: #fff;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 28px 20px;
+    border-right: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 45px;
+    color: #171717;
+}
+
+.logo i {
+    color: #e5222a;
+    margin-right: 8px;
+}
+
+.red {
+    color: #e5222a;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar nav a {
+    text-decoration: none;
+    color: #666;
+    padding: 14px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.sidebar nav a i {
+    width: 25px;
+}
+
+.sidebar nav a:hover {
+    background: #fff0f0;
+    color: #e5222a;
+}
+
+.help-card {
+    margin-top: auto;
+    background: #fff3f3;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.help-card i {
+    font-size: 25px;
+    color: #e5222a;
+    margin-bottom: 12px;
+}
+
+.help-card h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.help-card p {
+    font-size: 12px;
+    color: #777;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.help-card a {
+    color: #e5222a;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Main Content */
+
+.main-content {
+    margin-left: 250px;
+    padding: 30px 40px;
+}
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.top-header h2 {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.top-header p {
+    color: #888;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.login-btn {
+    background: white;
+    border: 1px solid #eee;
+    padding: 11px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+/* Progress */
+
+.progress-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 35px 0 45px;
+}
+
+.progress-step {
+    text-align: center;
+    min-width: 100px;
+}
+
+.progress-step span {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #e5e5e5;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #777;
+    font-weight: 700;
+}
+
+.progress-step p {
+    font-size: 11px;
+    margin-top: 8px;
+    color: #777;
+}
+
+.progress-step.completed span,
+.progress-step.active span {
+    background: #e5222a;
+    color: white;
+}
+
+.progress-step.active p {
+    color: #e5222a;
+    font-weight: 700;
+}
+
+.progress-line {
+    width: 90px;
+    height: 3px;
+    background: #e5e5e5;
+    margin-bottom: 22px;
+}
+
+.completed-line {
+    background: #e5222a;
+}
+
+/* Layout */
+
+.booking-layout {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.passenger-section,
+.summary-card {
+    background: white;
+    padding: 27px;
+    border-radius: 13px;
+    border: 1px solid #eee;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 20px;
+}
+
+.section-heading p {
+    color: #888;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.section-heading i {
+    font-size: 25px;
+    color: #e5222a;
+}
+
+/* Passenger Forms */
+
+.passenger-card {
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.passenger-title {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.passenger-title h3 {
+    font-size: 15px;
+}
+
+.seat-label {
+    color: #e5222a;
+    font-size: 12px;
+    font-weight: 700;
+    background: #fff0f0;
+    padding: 6px 11px;
+    border-radius: 20px;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #e5222a;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-note {
+    background: #fff8ed;
+    color: #96651d;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 12px;
+    margin: 15px 0 22px;
+}
+
+.form-note i {
+    margin-right: 7px;
+}
+
+/* Confirm Button */
+
+.confirm-btn {
+    width: 100%;
+    background: #e5222a;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.confirm-btn:hover {
+    background: #c81920;
+}
+
+/* Summary */
+
+.summary-card h2 {
+    font-size: 18px;
+    margin-bottom: 22px;
+}
+
+.summary-card h2 i {
+    color: #e5222a;
+    margin-right: 8px;
+}
+
+.bus-details {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 18px;
+}
+
+.bus-details h3 {
+    font-size: 17px;
+}
+
+.bus-details p {
+    font-size: 12px;
+    color: #888;
+    margin-top: 5px;
+}
+
+.route-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.route-details span {
+    color: #999;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.route-details h3 {
+    font-size: 14px;
+    margin-top: 7px;
+}
+
+.route-details > i {
+    color: #e5222a;
+}
+
+.summary-info,
+.price-details {
+    padding: 20px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.summary-info div,
+.price-details div {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    gap: 10px;
+}
+
+.summary-info div:last-child,
+.price-details div:last-child {
+    margin-bottom: 0;
+}
+
+.summary-info span,
+.price-details span {
+    color: #888;
+    font-size: 12px;
+}
+
+.summary-info strong,
+.price-details strong {
+    font-size: 12px;
+    text-align: right;
+}
+
+.total-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 22px;
+}
+
+.total-price span {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.total-price h2 {
+    color: #e5222a;
+    font-size: 19px;
+    margin: 0;
+}
+
+/* Secure Card */
+
+.secure-card {
+    background: #f0faf4;
+    padding: 17px;
+    border-radius: 10px;
+    display: flex;
+    gap: 13px;
+    margin-top: 18px;
+}
+
+.secure-card i {
+    color: #23965a;
+    font-size: 22px;
+}
+
+.secure-card h4 {
+    font-size: 13px;
+}
+
+.secure-card p {
+    font-size: 11px;
+    color: #777;
+    margin-top: 5px;
+    line-height: 1.5;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+    padding: 35px 0 10px;
+}
+
+/* Alert Modal */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-box {
+    background: white;
+    width: 380px;
+    max-width: 100%;
+    padding: 35px;
+    text-align: center;
+    border-radius: 15px;
+}
+
+.success-icon {
+    width: 65px;
+    height: 65px;
+    background: #e9f8ef;
+    color: #219653;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    margin: 0 auto 20px;
+}
+
+.modal-box h2 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.modal-box p {
+    color: #888;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.modal-box button {
+    background: #e5222a;
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 7px;
+    margin-top: 22px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+/* Responsive */
+
+@media(max-width: 1000px) {
+    .booking-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .top-header h2 {
+        font-size: 20px;
+    }
+
+    .progress-line {
+        width: 25px;
+    }
+
+    .progress-step {
+        min-width: 65px;
+    }
+
+    .progress-step p {
+        font-size: 9px;
+    }
+
+    .passenger-section,
+    .summary-card {
+        padding: 18px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
