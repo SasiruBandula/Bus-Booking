@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | SLBusRoute</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-bus"></i>
+            <span>SLBus<span class="red-text">Route</span></span>
+        </div>
+
+        <div class="admin-profile">
+            <div class="profile-icon">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <div>
+                <h4>Administrator</h4>
+                <p>Admin Panel</p>
+            </div>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+
+            <a href="Admin Dashboard.html" class="active">
+                <i class="fa-solid fa-chart-pie"></i>
+                Dashboard
+            </a>
+
+            <a href="buses.html">
+                <i class="fa-solid fa-bus"></i>
+                Bus Management
+            </a>
+
+            <a href="vendors.html">
+                <i class="fa-solid fa-building"></i>
+                Vendors
+            </a>
+
+            <a href="locations.html">
+                <i class="fa-solid fa-location-dot"></i>
+                Locations
+            </a>
+
+            <a href="users.html">
+                <i class="fa-solid fa-users"></i>
+                Users
+            </a>
+
+            <a href="admin-bookings.html">
+                <i class="fa-solid fa-ticket"></i>
+                Bookings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <a href="/index.html">
+                <i class="fa-solid fa-globe"></i>
+                View Website
+            </a>
+
+            <a href="admin-login.html" id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="top-header">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's what's happening with SLBusRoute.</p>
+            </div>
+
+            <div class="header-right">
+
+                <div class="today-date">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="currentDate"></span>
+                </div>
+
+                <div class="admin-avatar">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Welcome Banner -->
+        <section class="welcome-banner">
+
+            <div>
+                <h2>Welcome to SLBusRoute Admin Panel!</h2>
+                <p>Manage bus schedules, customers, vendors and bookings from one place.</p>
+            </div>
+
+            <i class="fa-solid fa-chart-line banner-icon"></i>
+
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon red">
+                    <i class="fa-solid fa-ticket"></i>
+                </div>
+
+                <div>
+                    <p>Total Bookings</p>
+                    <h2 id="totalBookings">0</h2>
+                    <small>Booking records</small>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <div>
+                    <p>Registered Users</p>
+                    <h2 id="totalUsers">0</h2>
+                    <small>Customer accounts</small>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon orange">
+                    <i class="fa-solid fa-building"></i>
+                </div>
+
+                <div>
+                    <p>Bus Vendors</p>
+                    <h2 id="totalVendors">0</h2>
+                    <small>Registered vendors</small>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+
+                <div>
+                    <p>Bus Locations</p>
+                    <h2 id="totalLocations">0</h2>
+                    <small>Available locations</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Quick Actions -->
+        <section class="quick-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Quick Management</h2>
+                    <p>Access your main management sections.</p>
+                </div>
+            </div>
+
+
+            <div class="quick-grid">
+
+                <a href="buses.html" class="quick-card">
+                    <div class="quick-icon red">
+                        <i class="fa-solid fa-bus"></i>
+                    </div>
+                    <h3>Manage Buses</h3>
+                    <p>Add, update and delete bus schedules.</p>
+                    <span>Manage Now <i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+
+
+                <a href="vendors.html" class="quick-card">
+                    <div class="quick-icon blue">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                    <h3>Manage Vendors</h3>
+                    <p>Manage registered bus operators.</p>
+                    <span>Manage Now <i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+
+
+                <a href="locations.html" class="quick-card">
+                    <div class="quick-icon orange">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h3>Manage Locations</h3>
+                    <p>Control available bus stop locations.</p>
+                    <span>Manage Now <i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+
+
+                <a href="users.html" class="quick-card">
+                    <div class="quick-icon green">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <h3>Manage Users</h3>
+                    <p>View and manage customer accounts.</p>
+                    <span>Manage Now <i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Recent Bookings -->
+        <section class="recent-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Recent Bookings</h2>
+                    <p>Latest booking records from the system.</p>
+                </div>
+
+                <a href="admin-bookings.html" class="view-all">
+                    View All <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Customer</th>
+                            <th>Schedule ID</th>
+                            <th>Booking Date</th>
+                            <th>Passengers</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentBookings">
+
+                        <tr>
+                            <td colspan="5" class="loading">
+                                Loading booking records...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            © 2026 SLBusRoute. Admin Dashboard.
+        </footer>
+
+    </main>
+
+
+    <script src="dashboard.js"></script>
+
+</body>
+</html>
