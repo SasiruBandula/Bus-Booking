@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings | SLBusRoute</title>
+
+    <link rel="stylesheet" href="mybooking.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-bus"></i>
+            <span>SLBus<span>Route</span></span>
+        </div>
+
+        <nav>
+            <a href="index.html">
+                <i class="fa-solid fa-house"></i> Home
+            </a>
+
+            <a href="index.html#search">
+                <i class="fa-solid fa-magnifying-glass"></i> Search Buses
+            </a>
+
+            <a href="MyBooking.html" class="active">
+                <i class="fa-solid fa-ticket"></i> My Bookings
+            </a>
+
+            <a href="login.html">
+                <i class="fa-solid fa-user"></i> My Account
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <i class="fa-solid fa-headset"></i>
+            <h4>Need Help?</h4>
+            <p>Contact our support team for assistance.</p>
+            <a href="index.html#contact">Contact Us</a>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="top-header">
+            <div>
+                <h2>My Bookings</h2>
+                <p>Manage and view your bus reservations.</p>
+            </div>
+
+            <a href="index.html" class="book-btn">
+                <i class="fa-solid fa-plus"></i> Book a Bus
+            </a>
+        </header>
+
+        <!-- Welcome -->
+        <section class="welcome-section">
+            <div>
+                <h1>Your Journey, Your Bookings!</h1>
+                <p>All your bus reservations in one place.</p>
+            </div>
+
+            <i class="fa-solid fa-ticket ticket-icon"></i>
+        </section>
+
+        <!-- Booking Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon red">
+                    <i class="fa-solid fa-ticket"></i>
+                </div>
+                <div>
+                    <p>Total Bookings</p>
+                    <h2 id="totalBookings">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div>
+                    <p>Confirmed</p>
+                    <h2 id="confirmedBookings">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+                <div>
+                    <p>Upcoming Journeys</p>
+                    <h2 id="upcomingBookings">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Booking List -->
+        <section class="booking-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Booking History</h2>
+                    <p>View your previous and upcoming journeys.</p>
+                </div>
+
+                <select id="bookingFilter">
+                    <option value="all">All Bookings</option>
+                    <option value="upcoming">Upcoming</option>
+                    <option value="completed">Completed</option>
+                </select>
+            </div>
+
+            <div id="bookingList" class="booking-list"></div>
+
+        </section>
+
+    </main>
+
+    <!-- Booking Details Modal -->
+    <div class="modal-overlay" id="detailsModal">
+
+        <div class="modal-box">
+
+            <button class="close-btn" onclick="closeDetails()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h2>Booking Details</h2>
+            <div id="modalDetails"></div>
+
+        </div>
+
+    </div>
+
+    <script src="my-bookings.js"></script>
+
+</body>
+</html>
