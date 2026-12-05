@@ -149,7 +149,7 @@ loginForm.addEventListener("submit", async function (event) {
 
             showAlert(
                 "Login Successful!",
-                "Welcome back to SL BusGo! You have successfully logged into your account.",
+                "Welcome back to SL BusRoute! You have successfully logged into your account.",
                 true
             );
 
@@ -162,14 +162,6 @@ loginForm.addEventListener("submit", async function (event) {
             );
 
         }
-
-    } catch (error) {
-
-        showAlert(
-            "Connection Error!",
-            "Unable to connect to the server. Please check your internet connection and try again.",
-            false
-        );
 
     }
 

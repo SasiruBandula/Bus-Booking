@@ -213,7 +213,7 @@ registerForm.addEventListener("submit", async function (event) {
 
             showAlert(
                 "Registration Successful!",
-                "Welcome to SL BusGo! Your account has been created successfully. You can now login and book your bus tickets.",
+                "Welcome to SL BusRoute! Your account has been created successfully. You can now login and book your bus tickets.",
                 true
             );
 
@@ -229,14 +229,6 @@ registerForm.addEventListener("submit", async function (event) {
 
         }
 
-
-    } catch (error) {
-
-        showAlert(
-            "Connection Error!",
-            "Unable to connect to the server. Please check your internet connection and try again.",
-            false
-        );
 
     }
 

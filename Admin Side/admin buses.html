@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Management | SLBusRoute</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="buses.css">
+</head>
+
+<body>
+l
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-bus-simple"></i>
+            <span>SLBusRoute</span>
+        </div>
+
+        <div class="admin-profile">
+            <div class="profile-icon">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <div>
+                <h4>Administrator</h4>
+                <p>Admin Panel</p>
+            </div>
+        </div>
+
+        <nav>
+            <a href="Admin Dashboard.html">
+                <i class="fa-solid fa-chart-line"></i> Dashboard
+            </a>
+
+            <a href="buses.html" class="active">
+                <i class="fa-solid fa-bus"></i> Bus Management
+            </a>
+
+            <a href="vendors.html">
+                <i class="fa-solid fa-building"></i> Vendors
+            </a>
+
+            <a href="locations.html">
+                <i class="fa-solid fa-location-dot"></i> Locations
+            </a>
+
+            <a href="users.html">
+                <i class="fa-solid fa-users"></i> Users
+            </a>
+
+            <a href="admin-bookings.html">
+                <i class="fa-solid fa-ticket"></i> Bookings
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="../index.html">
+                <i class="fa-solid fa-globe"></i> View Website
+            </a>
+
+            <a href="admin-login.html" id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Bus Management</h2>
+                <p>Manage buses and travel schedules</p>
+            </div>
+
+            <div class="admin-icon">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+        </header>
+
+
+        <!-- Page Heading -->
+        <section class="page-heading">
+            <div>
+                <h1>Bus Management</h1>
+                <p>Add, update, search and manage bus schedules.</p>
+            </div>
+
+            <button class="add-btn" id="openFormBtn">
+                <i class="fa-solid fa-plus"></i> Add New Bus
+            </button>
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon red">
+                    <i class="fa-solid fa-bus"></i>
+                </div>
+                <div>
+                    <p>Total Buses</p>
+                    <h2 id="totalBuses">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <div>
+                    <p>Schedules</p>
+                    <h2 id="totalSchedules">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fa-solid fa-chair"></i>
+                </div>
+                <div>
+                    <p>Total Seats</p>
+                    <h2 id="totalSeats">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Bus Form -->
+        <section class="form-section" id="busFormSection">
+
+            <div class="form-heading">
+                <div>
+                    <h2 id="formTitle">Add New Bus</h2>
+                    <p>Enter the bus and schedule information.</p>
+                </div>
+
+                <button class="close-btn" id="closeFormBtn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="busForm">
+
+                <input type="hidden" id="scheduleId">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Bus Name</label>
+                        <input type="text" id="busName" placeholder="Ex: Super Luxury Express" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Vehicle Number</label>
+                        <input type="text" id="vehicleNo" placeholder="Ex: NB-1234" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Bus Vendor</label>
+                        <select id="vendorId" required>
+                            <option value="">Select Vendor</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>From Location</label>
+                        <select id="fromLocation" required>
+                            <option value="">Select Starting Location</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>To Location</label>
+                        <select id="toLocation" required>
+                            <option value="">Select Destination</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Departure Date & Time</label>
+                        <input type="datetime-local" id="departureTime" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Arrival Date & Time</label>
+                        <input type="datetime-local" id="arrivalTime" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Travel Date</label>
+                        <input type="date" id="scheduleDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ticket Price (LKR)</label>
+                        <input type="number" id="price" min="1" placeholder="Ex: 1500" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Total Seats</label>
+                        <input type="number" id="totalSeatsInput" min="1" placeholder="Ex: 45" required>
+                    </div>
+
+                </div>
+
+                <div class="form-buttons">
+                    <button type="button" class="cancel-btn" id="cancelBtn">Cancel</button>
+
+                    <button type="submit" class="save-btn">
+                        <i class="fa-solid fa-floppy-disk"></i> Save Bus
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- Bus List -->
+        <section class="bus-section">
+
+            <div class="bus-section-heading">
+                <div>
+                    <h2>All Buses & Schedules</h2>
+                    <p>View and manage registered bus schedules.</p>
+                </div>
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchBus" placeholder="Search buses...">
+                </div>
+            </div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Bus Details</th>
+                            <th>Vehicle No</th>
+                            <th>Route</th>
+                            <th>Travel Date</th>
+                            <th>Departure</th>
+                            <th>Price</th>
+                            <th>Seats</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="busTableBody">
+                        <tr>
+                            <td colspan="8" class="loading">
+                                Loading bus schedules...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Alert -->
+    <div class="alert-overlay" id="alertOverlay">
+        <div class="alert-box">
+            <div class="alert-icon" id="alertIcon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h2 id="alertTitle">Success!</h2>
+            <p id="alertMessage">Operation completed successfully.</p>
+
+            <button id="alertOkBtn">OK</button>
+        </div>
+    </div>
+
+
+    <script src="buses.js"></script>
+
+</body>
+</html>

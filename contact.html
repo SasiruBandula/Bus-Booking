@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | SLBusRoute</title>
+    <link rel="stylesheet" href="contact.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-bus"></i> SLBusRoute
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="booking.html">Book Tickets</a></li>
+            <li><a href="mybooking.html">My Bookings</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Contact Us</h1>
+        <p>We're here to help you. Get in touch with SLBusRoute.</p>
+        <span>Home / Contact Us</span>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+
+        <div class="section-heading">
+            <h2>Get In Touch</h2>
+            <p>Have questions about your journey? Send us a message.</p>
+        </div>
+
+        <div class="contact-container">
+
+            <!-- Contact Information -->
+            <div class="contact-info">
+                <h2>Let's Talk</h2>
+                <p>Our support team is ready to assist you with bookings, payments and travel inquiries.</p>
+
+                <div class="info-item">
+                    <div class="icon"><i class="fas fa-phone"></i></div>
+                    <div>
+                        <h4>Phone Number</h4>
+                        <p>+94 77 123 4567</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="icon"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <h4>Email Address</h4>
+                        <p>support@slbusroute.com</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="icon"><i class="fas fa-location-dot"></i></div>
+                    <div>
+                        <h4>Our Location</h4>
+                        <p>Colombo, Sri Lanka</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="icon"><i class="fas fa-clock"></i></div>
+                    <div>
+                        <h4>Working Hours</h4>
+                        <p>Monday - Saturday: 8 AM - 6 PM</p>
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <a href=""><i class="fab fa-facebook-f"></i></a>
+                    <a href=""><i class="fab fa-instagram"></i></a>
+                    <a href=""><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form">
+                <h2>Send Us a Message</h2>
+                <p>Fill out the form below and we'll get back to you.</p>
+
+                <form id="contactForm">
+
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="name" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Your Journey </label>
+                        <input type="text" id="subject" placeholder="journey" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Your Message</label>
+                        <textarea id="message" rows="5" placeholder="Write your message..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Send Message <i class="fas fa-paper-plane"></i>
+                    </button>
+
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h3><i class="fas fa-bus"></i> SLBusRoute</h3>
+        <p>Your Journey, Our Priority.</p>
+        <p class="copyright">© 2026 SLBusRoute. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Alert -->
+    <div class="alert-overlay" id="alertOverlay">
+        <div class="alert-box">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2>Message Sent!</h2>
+            <p>Your message has been submitted successfully. Thank you for contacting SLBusRoute.</p>
+            <button id="closeAlert">Continue</button>
+        </div>
+    </div>
+
+    <script src="contact.js"></script>
+</body>
+</html>
