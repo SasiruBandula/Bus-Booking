@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locations Management | SLBusRoute</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="locations.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-bus-simple"></i>
+            <span>SLBusRoute</span>
+        </div>
+
+        <div class="admin-profile">
+            <div class="profile-icon">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <div>
+                <h4>Administrator</h4>
+                <p>Admin Panel</p>
+            </div>
+        </div>
+
+        <nav>
+            <a href="Admin Dashboard.html">
+                <i class="fa-solid fa-chart-line"></i> Dashboard
+            </a>
+
+            <a href="admin buses.html">
+                <i class="fa-solid fa-bus"></i> Bus Management
+            </a>
+
+            <a href="vendors.html">
+                <i class="fa-solid fa-building"></i> Vendors
+            </a>
+
+            <a href="locations.html" class="active">
+                <i class="fa-solid fa-location-dot"></i> Locations
+            </a>
+
+            <a href="users.html">
+                <i class="fa-solid fa-users"></i> Users
+            </a>
+
+            <a href="admin-bookings.html">
+                <i class="fa-solid fa-ticket"></i> Bookings
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="../index.html">
+                <i class="fa-solid fa-globe"></i> View Website
+            </a>
+
+            <a href="admin-login.html" id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Locations Management</h2>
+                <p>Manage bus locations and addresses</p>
+            </div>
+
+            <div class="admin-icon">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+        </header>
+
+
+        <!-- PAGE HEADING -->
+        <section class="page-heading">
+
+            <div>
+                <h1>Bus Locations</h1>
+                <p>Manage all registered bus locations in SLBusRoute.</p>
+            </div>
+
+            <button class="add-btn" id="openFormBtn">
+                <i class="fa-solid fa-plus"></i> Add New Location
+            </button>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon red">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+
+                <div>
+                    <p>Total Locations</p>
+                    <h2 id="totalLocations">0</h2>
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                </div>
+
+                <div>
+                    <p>Registered Addresses</p>
+                    <h2 id="totalAddresses">0</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADD / EDIT LOCATION FORM -->
+        <section class="form-section" id="locationFormSection">
+
+            <div class="form-heading">
+
+                <div>
+                    <h2 id="formTitle">Add New Location</h2>
+                    <p>Enter the location information below.</p>
+                </div>
+
+                <button class="close-btn" id="closeFormBtn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <form id="locationForm">
+
+                <input type="hidden" id="locationId">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Location Name</label>
+                        <input type="text" id="locationName"
+                            placeholder="Example: Colombo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Location Address</label>
+                        <input type="text" id="locationAddress"
+                            placeholder="Enter location address">
+                    </div>
+
+                </div>
+
+
+                <div class="form-buttons">
+
+                    <button type="button" class="cancel-btn" id="cancelBtn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="save-btn">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Save Location
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- LOCATION TABLE -->
+        <section class="location-section">
+
+            <div class="location-section-heading">
+
+                <div>
+                    <h2>All Registered Locations</h2>
+                    <p>View and manage bus locations and addresses.</p>
+                </div>
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input type="text" id="searchLocation"
+                        placeholder="Search locations...">
+                </div>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Location ID</th>
+                            <th>Location Name</th>
+                            <th>Address</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="locationTableBody">
+
+                        <tr>
+                            <td colspan="4" class="loading">
+                                Loading locations...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ALERT MODAL -->
+    <div class="alert-overlay" id="alertOverlay">
+
+        <div class="alert-box">
+
+            <div class="alert-icon" id="alertIcon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h2 id="alertTitle">Success!</h2>
+
+            <p id="alertMessage">
+                Operation completed successfully.
+            </p>
+
+            <button id="alertOkBtn">OK</button>
+
+        </div>
+
+    </div>
+
+
+    <script src="locations.js"></script>
+
+</body>
+</html>
