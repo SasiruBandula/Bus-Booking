@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendors Management | SLBusRoute</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="vendors.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-bus-simple"></i>
+            <span>SLBusRoute</span>
+        </div>
+
+        <div class="admin-profile">
+            <div class="profile-icon">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <div>
+                <h4>Administrator</h4>
+                <p>Admin Panel</p>
+            </div>
+        </div>
+
+        <nav>
+            <a href="Admin Dashboard.html">
+                <i class="fa-solid fa-chart-line"></i> Dashboard
+            </a>
+
+            <a href="admin buses.html">
+                <i class="fa-solid fa-bus"></i> Bus Management
+            </a>
+
+            <a href="vendors.html" class="active">
+                <i class="fa-solid fa-building"></i> Vendors
+            </a>
+
+            <a href="locations.html">
+                <i class="fa-solid fa-location-dot"></i> Locations
+            </a>
+
+            <a href="users.html">
+                <i class="fa-solid fa-users"></i> Users
+            </a>
+
+            <a href="admin-bookings.html">
+                <i class="fa-solid fa-ticket"></i> Bookings
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="../index.html">
+                <i class="fa-solid fa-globe"></i> View Website
+            </a>
+
+            <a href="admin-login.html" id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Vendors Management</h2>
+                <p>Manage registered bus service providers</p>
+            </div>
+
+            <div class="admin-icon">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+        </header>
+
+
+        <!-- PAGE HEADING -->
+        <section class="page-heading">
+            <div>
+                <h1>Bus Vendors</h1>
+                <p>Manage all bus vendors registered in SLBusRoute.</p>
+            </div>
+
+            <button class="add-btn" id="openFormBtn">
+                <i class="fa-solid fa-plus"></i> Add New Vendor
+            </button>
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fa-solid fa-building"></i>
+                </div>
+
+                <div>
+                    <p>Total Vendors</p>
+                    <h2 id="totalVendors">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-bus"></i>
+                </div>
+
+                <div>
+                    <p>Registered Bus Providers</p>
+                    <h2 id="busProviders">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ADD / EDIT FORM -->
+        <section class="form-section" id="vendorFormSection">
+
+            <div class="form-heading">
+                <div>
+                    <h2 id="formTitle">Add New Vendor</h2>
+                    <p>Enter the vendor information below.</p>
+                </div>
+
+                <button class="close-btn" id="closeFormBtn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="vendorForm">
+
+                <input type="hidden" id="vendorId">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Vendor Name</label>
+                        <input type="text" id="vendorName"
+                            placeholder="Enter vendor name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Contact Number</label>
+                        <input type="tel" id="vendorContact"
+                            placeholder="Enter contact number">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="vendorEmail"
+                            placeholder="Enter email address">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Address</label>
+                        <input type="text" id="vendorAddress"
+                            placeholder="Enter vendor address">
+                    </div>
+
+                </div>
+
+                <div class="form-buttons">
+                    <button type="button" class="cancel-btn" id="cancelBtn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="save-btn">
+                        <i class="fa-solid fa-floppy-disk"></i> Save Vendor
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- VENDOR TABLE -->
+        <section class="vendor-section">
+
+            <div class="vendor-section-heading">
+
+                <div>
+                    <h2>All Registered Vendors</h2>
+                    <p>View and manage bus service providers.</p>
+                </div>
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchVendor"
+                        placeholder="Search vendors...">
+                </div>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Vendor ID</th>
+                            <th>Vendor Name</th>
+                            <th>Contact Number</th>
+                            <th>Email Address</th>
+                            <th>Address</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="vendorTableBody">
+                        <tr>
+                            <td colspan="6" class="loading">
+                                Loading vendors...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ALERT MODAL -->
+    <div class="alert-overlay" id="alertOverlay">
+
+        <div class="alert-box">
+
+            <div class="alert-icon" id="alertIcon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h2 id="alertTitle">Success!</h2>
+
+            <p id="alertMessage">
+                Operation completed successfully.
+            </p>
+
+            <button id="alertOkBtn">OK</button>
+
+        </div>
+
+    </div>
+
+
+    <script src="vendors.js"></script>
+
+</body>
+</html>

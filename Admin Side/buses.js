@@ -11,41 +11,14 @@ const busTableBody = document.getElementById("busTableBody");
 
 // Sri Lankan bus photographs
 const busImages = [
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Sri_Lanka_Bus.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/SLTB_inter-city_bus_%287568869668%29.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Lanka_Ashok_Leyland_bus_on_Colombo_road_02.jpg",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaBHNpAXcrci8nsSvZtiocR4NJy2-0k9lR9-8LJ2DOkVnPi5CfEx0NNec&s=10",
+    "https://ncgexpress.lk/wp-content/uploads/2024/06/ncg-express-home-bg-overlay.webp",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdOquD1YTiVYQ9y1WqnB-ybFDWBvZ9pzs3E18tTFnucpf-1ai6_vtDGKs&s=10",
     "https://commons.wikimedia.org/wiki/Special:FilePath/Trip_buses_in_Sri_Lanka.jpg"
 ];
 
 function getBusImage(index) {
     return busImages[index % busImages.length];
-}
-
-
-// API response helper
-async function apiRequest(url, options = {}) {
-    const response = await fetch(url, options);
-
-    if (!response.ok) {
-        throw new Error("API request failed. Status: " + response.status);
-    }
-
-    const result = await response.json();
-
-    if (result && result.result === false) {
-        throw new Error(result.message || "API operation failed.");
-    }
-
-    return result;
-}
-
-
-// Extract array from API response
-function getArray(data) {
-    if (Array.isArray(data)) return data;
-    if (Array.isArray(data.data)) return data.data;
-    if (Array.isArray(data.result)) return data.result;
-    return [];
 }
 
 
