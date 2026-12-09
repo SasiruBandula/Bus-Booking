@@ -1,4 +1,4 @@
-const API_BASE = "";
+const API_BASE = "https://api.freeprojectapi.com/api/BusBooking/searchBus";
 
 const busList = document.getElementById("busList");
 
@@ -7,7 +7,7 @@ const emptyState = document.getElementById("emptyState");
 
 const busCount = document.getElementById("busCount");
 
-const fromLocationElement = document.getElementById("fromLocation");
+const fromLocationElement = document.getElementById("fromLocation");    
 const toLocationElement = document.getElementById("toLocation");
 const travelDateElement = document.getElementById("travelDate");
 
