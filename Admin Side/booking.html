@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookings Management | SLBusRoute</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="admin booking.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-bus-simple"></i>
+            <span>SLBusRoute</span>
+        </div>
+
+        <div class="admin-profile">
+            <div class="profile-icon">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <div>
+                <h4>Administrator</h4>
+                <p>Admin Panel</p>
+            </div>
+        </div>
+
+        <nav>
+            <a href="Admin Dashboard.html">
+                <i class="fa-solid fa-chart-line"></i> Dashboard
+            </a>
+
+            <a href="admin buses.html">
+                <i class="fa-solid fa-bus"></i> Bus Management
+            </a>
+
+            <a href="vendors.html">
+                <i class="fa-solid fa-building"></i> Vendors
+            </a>
+
+            <a href="locations.html">
+                <i class="fa-solid fa-location-dot"></i> Locations
+            </a>
+
+            <a href="users.html">
+                <i class="fa-solid fa-users"></i> Users
+            </a>
+
+            <a href="booking.html" class="active">
+                <i class="fa-solid fa-ticket"></i> Bookings
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="../index.html">
+                <i class="fa-solid fa-globe"></i> View Website
+            </a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <h2>Bookings Management</h2>
+                <p>Manage customer bus reservations</p>
+            </div>
+
+            <div class="admin-icon">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+        </header>
+
+
+        <!-- PAGE HEADING -->
+        <section class="page-heading">
+
+            <div>
+                <h1>Bus Bookings</h1>
+                <p>View and manage all customer reservations.</p>
+            </div>
+
+            <button class="refresh-btn" id="refreshBtn">
+                <i class="fa-solid fa-rotate"></i> Refresh
+            </button>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon red">
+                    <i class="fa-solid fa-ticket"></i>
+                </div>
+
+                <div>
+                    <p>Total Bookings</p>
+                    <h2 id="totalBookings">0</h2>
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <div>
+                    <p>Total Passengers</p>
+                    <h2 id="totalPassengers">0</h2>
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+
+                <div>
+                    <p>Today's Bookings</p>
+                    <h2 id="todayBookings">0</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BOOKINGS TABLE -->
+        <section class="booking-section">
+
+            <div class="booking-section-heading">
+
+                <div>
+                    <h2>All Customer Bookings</h2>
+                    <p>View customer reservations and passenger details.</p>
+                </div>
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input type="text" id="searchBooking"
+                        placeholder="Search bookings...">
+                </div>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Customer ID</th>
+                            <th>Schedule ID</th>
+                            <th>Booking Date</th>
+                            <th>Passengers</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="bookingTableBody">
+
+                        <tr>
+                            <td colspan="6" class="loading">
+                                Loading bookings...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- BOOKING DETAILS MODAL -->
+    <div class="modal-overlay" id="detailsModal">
+
+        <div class="details-modal">
+
+            <div class="modal-heading">
+
+                <div>
+                    <h2>Booking Details</h2>
+                    <p>Customer reservation information</p>
+                </div>
+
+                <button class="close-btn" id="closeDetailsBtn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+            <div id="bookingDetailsContent">
+                <p class="loading">Loading booking details...</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ALERT MODAL -->
+    <div class="alert-overlay" id="alertOverlay">
+
+        <div class="alert-box">
+
+            <div class="alert-icon" id="alertIcon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h2 id="alertTitle">Success!</h2>
+
+            <p id="alertMessage">Operation completed successfully.</p>
+
+            <button id="alertOkBtn">OK</button>
+
+        </div>
+
+    </div>
+
+
+    <script src="admin booking.js"></script>
+
+</body>
+</html>
